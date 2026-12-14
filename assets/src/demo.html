@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.frame{width:960px;height:540px;padding:36px 44px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:20px}
+.card{padding:18px} .img{position:relative;width:420px;height:100px;background:#fff;border-radius:8px;overflow:hidden}
+.img img{position:absolute;left:0;top:0;width:420px}
+.bx{position:absolute;border:2px solid #e76624;border-radius:2px;opacity:0}
+pre{font:500 13px/1.5 'JetBrains Mono';color:#cfcfcf;white-space:pre;height:188px;overflow:hidden}
+.k{color:var(--text-tertiary)} .s{color:var(--haiku)} .n{color:var(--opus)}
+h2{font:800 30px/1.1 Inter;letter-spacing:-.02em;margin-top:10px}
+.cap{font:500 14px 'JetBrains Mono';color:var(--text-secondary);margin-bottom:10px}
+.foot{margin-top:20px}
+</style></head><body><div class="frame"><div class="eyebrow">win-ocr example_en.png</div><h2>Every word comes back with its own box</h2>
+<div class="row"><div class="card"><div class="cap">image (rendered with Pillow)</div><div class="img" id="img"><img src="../example_en.png"></div></div>
+<div class="card"><div class="cap">result</div><pre id="out"></pre></div></div>
+<div class="foot">synthetic image · real output of win_ocr.read · boxes are [x, y, w, h] in pixels</div></div>
+<script>
+const W=[{"text": "Total", "box": [37, 25, 77, 26]}, {"text": "sugar", "box": [127, 32, 90, 26]}, {"text": "12", "box": [230, 25, 34, 26]}, {"text": "g", "box": [277, 32, 17, 26]}, {"text": "Sodium", "box": [37, 82, 119, 26]}, {"text": "350", "box": [169, 82, 58, 26]}, {"text": "mg", "box": [240, 89, 46, 26]}, {"text": "per", "box": [300, 89, 51, 26]}, {"text": "serving", "box": [361, 82, 113, 33]}, {"text": "Open", "box": [37, 139, 85, 33]}, {"text": "the", "box": [134, 139, 49, 26]}, {"text": "door", "box": [195, 139, 72, 26]}, {"text": "at", "box": [277, 140, 29, 25]}, {"text": "nine", "box": [318, 139, 65, 26]}];const S=420/900;
+const img=document.getElementById('img');
+W.forEach((w,i)=>{const d=document.createElement('div');d.className='bx';d.id='b'+i;const[x,y,bw,bh]=w.box;
+ Object.assign(d.style,{left:x*S+'px',top:y*S+'px',width:bw*S+'px',height:bh*S+'px'});img.appendChild(d)});
+function render(t){
+  const n=Math.min(W.length,Math.floor(Math.max(0,t-0.6)*2.2));
+  W.forEach((w,i)=>document.getElementById('b'+i).style.opacity=i<n?1:0);
+  let h='';W.slice(Math.max(0,n-7),n).forEach(w=>{h+=`<span class="k">{</span><span class="n">"text"</span>: <span class="s">"${w.text}"</span>, <span class="n">"box"</span>: [${w.box.join(', ')}]<span class="k">}</span>\n`});
+  document.getElementById('out').innerHTML=h;
+}
+render(0);
+</script></body></html>

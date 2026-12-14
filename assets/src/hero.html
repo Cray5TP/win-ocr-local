@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.frame{width:1280px;height:640px;padding:64px 72px;display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+h1{font:800 62px/1.04 Inter;letter-spacing:-.035em;margin:22px 0 20px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--opus),var(--haiku));-webkit-background-clip:text;color:transparent}
+p.sub{font:400 21px/1.45 Inter;color:var(--text-secondary);max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.stat{padding:36px 36px 30px;position:relative}
+.stat .big{font:700 88px/1 'JetBrains Mono';letter-spacing:-.04em;margin:14px 0 10px}
+.stat .lbl{font:500 18px/1.4 Inter}
+.stat .note{font:400 14px/1.5 Inter;color:var(--text-secondary);margin-top:14px}
+.badge{position:absolute;top:22px;right:22px;font:600 12px 'JetBrains Mono';color:#0b0c0e;background:var(--haiku);padding:5px 9px;border-radius:6px}
+.kv{display:flex;justify-content:space-between;font:500 14px 'JetBrains Mono';color:var(--text-secondary);margin-top:18px}.kv b{color:var(--text-primary);font-weight:500}
+</style></head><body><div class="frame">
+<div>
+  <div class="eyebrow">pip install win-ocr-local · Windows only</div>
+  <h1>Windows already<br>has an <em>OCR engine</em>.<br>Use it.</h1>
+  <p class="sub">Image in, text and word boxes out as JSON. Offline, nothing to install but Pillow. Measured on 120 synthetic images.</p>
+  <div class="chips">
+    <span class="chip"><span class="dot" style="background:var(--opus)"></span>en-US</span>
+    <span class="chip"><span class="dot" style="background:var(--sonnet)"></span>ko</span>
+    <span class="chip"><span class="dot" style="background:var(--haiku)"></span>JSON boxes <small>+ PNG</small></span>
+  </div>
+</div>
+<div class="card stat">
+  <span class="badge">MEASURED</span>
+  <div class="eyebrow">English, sharp text, 16 px and up</div>
+  <div class="big">100%</div>
+  <div class="lbl">of characters recovered</div>
+  <div class="kv"><span>time per image (median)</span><b>0.54 s</b></div>
+  <div class="kv"><span>Korean, same conditions</span><b>85%</b></div>
+  <div class="kv"><span>12 px text</span><b>0%</b></div>
+  <div class="note">120 images, planted ground truth. Reproduce: <span class="mono" style="color:var(--text-primary)">python analysis/bench.py</span></div>
+</div>
+</div></body></html>

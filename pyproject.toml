@@ -1,0 +1,19 @@
+[project]
+name = "win-ocr-local"
+version = "0.1.0"
+description = "Text and word boxes from an image with the OCR built into Windows. Offline, no install."
+requires-python = ">=3.10"
+dependencies = ["Pillow"]
+license = { file = "LICENSE" }
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+win-ocr = "win_ocr.__main__:main"
+
+[tool.setuptools]
+packages = ["win_ocr"]
+[tool.setuptools.package-data]
+win_ocr = ["ocr.ps1"]
+
