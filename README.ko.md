@@ -25,6 +25,12 @@
 
 <p align="center"><img src="assets/demo.gif" alt="이미지 위에 단어 상자가 나타나고 JSON 결과가 채워져요" width="88%"></p>
 
+## 전후 비교
+
+<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+
+왼쪽은 라벨 글씨를 그린 가상 이미지, 오른쪽은 그 이미지에 `python -m win_ocr`를 돌린 실제 결과(단어 상자와 인식된 줄)예요. `python analysis/before_after.py`로 다시 만들 수 있어요.
+
 ## 🤔 왜 만들었나요
 
 윈도우 10·11에는 OCR 엔진(`Windows.Media.Ocr`)이 들어 있지만 WinRT로만 부를 수 있어요(저는 11에서만 확인했어요). 이 패키지는 PC에 이미 있는 PowerShell로 그 엔진을 불러서, Tesseract·모델 내려받기·API 키·인터넷 없이 글자와 단어 상자를 돌려줘요. 이미지는 컴퓨터 밖으로 나가지 않아요.

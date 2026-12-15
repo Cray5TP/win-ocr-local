@@ -25,6 +25,12 @@
 
 <p align="center"><img src="assets/demo.gif" alt="Word boxes appear on an image as the JSON result fills in" width="88%"></p>
 
+## Before → After
+
+<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+
+Left: a synthetic image of label text. Right: real `python -m win_ocr` output on it, with word boxes and the recognized lines. Regenerate with `python analysis/before_after.py`.
+
 ## 🤔 Why
 
 Windows 10 and 11 ship an OCR engine (I tested on 11 only) (`Windows.Media.Ocr`), but it is only reachable from WinRT. This package calls it through the PowerShell that is already on the machine, so you get text and word boxes without Tesseract, a model download, an API key or any network access. The image never leaves the computer.
