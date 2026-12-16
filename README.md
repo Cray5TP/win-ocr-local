@@ -23,6 +23,10 @@
 
 <p align="center"><img src="assets/results.png" alt="Character accuracy by font size and blur, English and Korean" width="100%"></p>
 
+## 🌱 New here?
+
+OCR means "reading the text inside a picture", like turning a photo of a sign into words you can copy. Windows 10 and 11 already have a built-in reader for this, but it is hard to reach from Python. This tiny package opens that door, so you can get the text and the position of every word with one command, without installing anything big or sending your picture to the internet. It is for anyone who wants to read text from screenshots or photos on a Windows PC. The headline "100%" means that when we made test pictures with a known sentence in sharp English text of 16 pixels or larger, every letter was read correctly. The "0%" box is the other side: text 12 pixels tall is too tiny for the reader, like trying to read a sign from too far away.
+
 <p align="center"><img src="assets/demo.gif" alt="Word boxes appear on an image as the JSON result fills in" width="88%"></p>
 
 ## Before → After
@@ -74,6 +78,14 @@ Test images are rendered with Pillow in Arial (English) and Malgun Gothic (Korea
 - **There is a hard floor.** At 12 px every one of 24 images came back empty or wrong (0%), and 16 px English falls to 24% at blur 1.
 - **Speed.** Median 0.54 s, 90th percentile 0.70 s per image, including a fresh PowerShell process each time (start-up alone is 0.29 s). 120 of 120 calls succeeded.
 
+**How to read these numbers**
+
+- **Character accuracy (%).** The share of letters read correctly. 100 % is perfect; around 85 % (Korean here) is usable but expect small mistakes you should check; near 0 % means it read nothing useful.
+- **Font size in px.** How tall the text is in pixels. 16 px and up works well; 12 px is too small, so zoom the image in before reading.
+- **Blur.** How smeared the picture is. Sharp is good; as blur grows, small text stops being read.
+- **Time per image.** Median 0.54 s is the typical wait. About half of it is just starting PowerShell, so reading thousands of images one by one will feel slow.
+- **"120 of 120 calls succeeded."** No crashes: even bad input returns an answer saying what went wrong.
+
 <table><tr>
 <td width="50%"><img src="assets/annotated_en.png" alt="Fig. 1 English boxes"><br><sub><b>Fig. 1</b> English example, the exact output of <code>--annotate</code>. All 14 words found.</sub></td>
 <td width="50%"><img src="assets/annotated_ko.png" alt="Fig. 2 Korean boxes"><br><sub><b>Fig. 2</b> Korean example, <code>--lang ko</code>. Two glyphs misread (<code>12g</code>, <code>오늘은</code>).</sub></td>
@@ -116,6 +128,27 @@ Then `win-ocr photo.png --lang ja-JP`. If the pack is missing, the result's `not
 - **"No install" is checked only against Windows 11 here.** On this PC the only package added was Pillow. I did not test a fresh Windows 10 machine or one without Python.
 - Each call starts a new PowerShell process (about 0.3 s). For thousands of images that fixed cost dominates; batching is not implemented.
 - Text smaller than about 16 px is not recognized at all, so upscale tiny screenshots first.
+
+## 📖 Words used here
+
+- **OCR.** Software that reads the text inside a picture.
+- **Word box / bounding box.** A rectangle drawn around a word to show where it sits in the picture, given as `[x, y, width, height]` in pixels.
+- **px (pixel).** One tiny dot of a picture. Text "16 px tall" is 16 dots high.
+- **JSON.** A plain text format that programs can read easily. The result comes back in it.
+- **Windows.Media.Ocr / WinRT.** The reader that is built into Windows, and the Windows system layer that offers it.
+- **PowerShell.** The command-line program that comes with Windows. This package uses it to talk to the built-in reader.
+- **Pillow.** A free Python tool for opening and editing images.
+- **CLI / `pip install`.** A CLI is a program you run by typing commands. `pip install` downloads and sets up a Python package.
+- **Language pack.** A downloadable add-on that teaches Windows to read one more language.
+- **Ground truth / synthetic image.** Test pictures made by code with a sentence that is known in advance, so the answer can be checked.
+- **Edit distance.** The number of letter changes needed to turn what was read into the correct text. Fewer changes means a better read.
+- **Median / 90th percentile.** The middle result, and the value that 90 out of 100 results are faster than.
+- **Blur.** Softening a picture so edges look smeared, used to test harder cases.
+- **Glyph.** A single written character.
+- **Tesseract.** A well-known free OCR program, mentioned only for comparison; it was not tested.
+- **Timeout.** A time limit after which the program gives up waiting.
+- **MIT license.** You may use and change the code for free.
+- **Tests (pytest).** Small programs that check the code still works.
 
 ## ⭐ If this helped
 
