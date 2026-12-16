@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/hero.png" alt="윈도우에는 이미 OCR이 있어요. 영어 글자 100% 인식, 이미지당 0.54초, 직접 측정" width="100%"></p>
+<p align="center"><img src="assets/hero.ko.png" alt="윈도우에는 이미 OCR이 있어요. 영어 글자 100% 인식, 이미지당 0.54초, 직접 측정" width="100%"></p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-191919?style=flat-square" alt="MIT"></a>
@@ -21,13 +21,13 @@
 
 <p align="center"><a href="#-설치">🚀 설치</a> · <a href="#-결과">📊 결과</a> · <a href="#%EF%B8%8F-동작-방식">⚙️ 동작 방식</a> · <a href="#-ocr-언어-추가">🌍 언어 추가</a> · <a href="README.md">🇺🇸 English</a></p>
 
-<p align="center"><img src="assets/results.png" alt="글자 크기와 흐림 정도별 글자 정확도, 영어와 한국어" width="100%"></p>
+<p align="center"><img src="assets/results.ko.png" alt="글자 크기와 흐림 정도별 글자 정확도, 영어와 한국어" width="100%"></p>
 
-<p align="center"><img src="assets/demo.gif" alt="이미지 위에 단어 상자가 나타나고 JSON 결과가 채워져요" width="88%"></p>
+<p align="center"><img src="assets/demo.ko.gif" alt="이미지 위에 단어 상자가 나타나고 JSON 결과가 채워져요" width="88%"></p>
 
 ## 전후 비교
 
-<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+<p align="center"><img src="assets/before-after.ko.png" alt="적용 전과 후 비교" width="100%"></p>
 
 왼쪽은 라벨 글씨를 그린 가상 이미지, 오른쪽은 그 이미지에 `python -m win_ocr`를 돌린 실제 결과(단어 상자와 인식된 줄)예요. `python analysis/before_after.py`로 다시 만들 수 있어요.
 
@@ -78,8 +78,8 @@ annotate("photo.png", r, "boxes.png")
 <td width="50%"><img src="assets/annotated_en.png" alt="그림 1 영어 상자"><br><sub><b>그림 1</b> 영어 예시, <code>--annotate</code>의 실제 출력이에요. 단어 14개를 모두 찾았어요.</sub></td>
 <td width="50%"><img src="assets/annotated_ko.png" alt="그림 2 한국어 상자"><br><sub><b>그림 2</b> 한국어 예시, <code>--lang ko</code>. 두 글자를 잘못 읽었어요(<code>12g</code>, <code>오늘은</code>).</sub></td>
 </tr><tr>
-<td><img src="assets/sizes.png" alt="그림 3 크기별 정확도"><br><sub><b>그림 3</b> 글자 크기별 정확도(흐림 4단계 평균). 12px는 전혀 읽지 못해요.</sub></td>
-<td><img src="assets/time.png" alt="그림 4 이미지당 시간"><br><sub><b>그림 4</b> 이미지당 시간. 중앙값 0.54초 중 PowerShell 시작이 0.29초예요.</sub></td>
+<td><img src="assets/sizes.ko.png" alt="그림 3 크기별 정확도"><br><sub><b>그림 3</b> 글자 크기별 정확도(흐림 4단계 평균). 12px는 전혀 읽지 못해요.</sub></td>
+<td><img src="assets/time.ko.png" alt="그림 4 이미지당 시간"><br><sub><b>그림 4</b> 이미지당 시간. 중앙값 0.54초 중 PowerShell 시작이 0.29초예요.</sub></td>
 </tr></table>
 
 다시 재려면 `python analysis/bench.py`를 실행하세요(윈도우, Pillow, `en-US`·`ko` OCR 언어가 필요해요).

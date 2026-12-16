@@ -1,0 +1,45 @@
+"""Korean strings for the --ko render. Keys = page names; each pair must match the English source exactly."""
+PAIRS = {
+ "hero": [
+  ("Windows already<br>has an <em>OCR engine</em>.<br>Use it.", "Windows에는 이미<br><em>OCR 엔진</em>이 있어요.<br>가져다 쓰세요."),
+  ("Image in, text and word boxes out as JSON. Offline, nothing to install but Pillow. Measured on 120 synthetic images.",
+   "이미지를 넣으면 글자와 단어 상자가 JSON으로 나와요. 오프라인이고, Pillow 말고는 설치할 게 없어요. 합성 이미지 120장으로 쟀어요."),
+  ("pip install win-ocr-local · Windows only", "pip install win-ocr-local · Windows 전용"),
+  ("</span>en-US</span>", "</span>영어(en-US)</span>"), ("</span>ko</span>", "</span>한국어(ko)</span>"),
+  ("JSON boxes <small>+ PNG</small>", "JSON 상자 <small>+ PNG</small>"),
+  ("MEASURED", "실측"),
+  ("English, sharp text, 16 px and up", "영어, 또렷한 글자, 16 px 이상"),
+  ("of characters recovered", "글자를 되찾았어요"),
+  ("<span>time per image (median)</span><b>0.54 s</b>", "<span>이미지당 시간 (중앙값)</span><b>0.54초</b>"),
+  ("<span>Korean, same conditions</span>", "<span>한국어, 같은 조건</span>"),
+  ("<span>12 px text</span>", "<span>12 px 글자</span>"),
+  ("120 images, planted ground truth. Reproduce:", "이미지 120장, 정답을 심어 두고 쟀어요. 다시 재려면:"),
+ ],
+ "results": [
+  ("character accuracy · 120 synthetic images · planted ground truth", "글자 정확도 · 합성 이미지 120장 · 정답을 심어 둠"),
+  ("Sharp text reads perfectly. Small or blurred text falls off a cliff.", "또렷한 글자는 완벽하게 읽혀요. 작거나 흐리면 뚝 떨어져요."),
+  ("English (Arial)", "영어 (Arial)"), ("Korean (Malgun Gothic)", "한국어 (맑은 고딕)"),
+  ("<th>sharp</th>", "<th>선명</th>"), ("<th>blur 1.0</th>", "<th>블러 1.0</th>"), ("<th>blur 2.0</th>", "<th>블러 2.0</th>"), ("<th>blur 3.0</th>", "<th>블러 3.0</th>"),
+  ("3 phrases per cell · Windows 11 built-in OCR · measured on this PC, nothing simulated · reproduce: python analysis/bench.py",
+   "칸마다 문구 3개 · Windows 11 내장 OCR · 이 PC에서 실제로 쟀고 시뮬레이션은 없어요 · 다시 재려면: python analysis/bench.py"),
+ ],
+ "time": [
+  ("time per image · n = 120 calls", "이미지당 시간 · 호출 120번"),
+  ("About half a second, more than half of it process start-up", "약 0.5초, 절반 넘게가 프로세스 시작 시간이에요"),
+  ("<span>PowerShell start-up alone (no OCR)</span><b>0.29 s</b>", "<span>PowerShell 시작만 (OCR 없음)</span><b>0.29초</b>"),
+  ("<span>one image, median</span><b>0.54 s</b>", "<span>이미지 한 장, 중앙값</span><b>0.54초</b>"),
+  ("<span>one image, 90th percentile</span><b>0.70 s</b>", "<span>이미지 한 장, 90번째 백분위수</span><b>0.70초</b>"),
+  ("each call = one new powershell process · measured", "호출마다 powershell 프로세스를 새로 띄워요 · 실측"),
+ ],
+ "sizes": [
+  ("accuracy vs font size · mean of 4 blur levels", "글자 크기별 정확도 · 블러 4단계 평균"),
+  ("12 px is below what the engine reads at all", "12 px는 엔진이 아예 못 읽는 크기예요"),
+  (">English</text>", ">영어</text>"), (">Korean</text>", ">한국어</text>"),
+ ],
+ "demo": [
+  ("Every word comes back with its own box", "단어마다 자기 상자가 따라와요"),
+  ("<div class=\"cap\">image (rendered with Pillow)</div>", "<div class=\"cap\">이미지 (Pillow로 그림)</div>"),
+  ("<div class=\"cap\">result</div>", "<div class=\"cap\">결과</div>"),
+  ("synthetic image · real output of win_ocr.read · boxes are [x, y, w, h] in pixels", "합성 이미지 · win_ocr.read의 실제 출력 · 상자는 픽셀 단위 [x, y, w, h]예요"),
+ ],
+}

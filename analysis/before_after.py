@@ -3,14 +3,20 @@
     python analysis/before_after.py
 """
 import os
+import sys
 from PIL import Image, ImageDraw, ImageFont
 
+KO = "--ko" in sys.argv   # python analysis/before_after.py --ko -> before-after.ko.png only (Korean captions; the OCR input and tool output stay as they are)
+T = lambda en, ko: ko if KO else en
+KO_FONT = "C:/Windows/Fonts/malgun.ttf"   # any Korean TTF; override with env KO_FONT
 BG, PANEL, FG, DIM = (22, 24, 29), (13, 17, 23), (201, 209, 217), (125, 133, 144)
 RED, GREEN, AMBER = (255, 123, 114), (126, 231, 135), (240, 190, 90)
 W, M, PW = 1600, 20, 770  # image width, margin, panel width
 
 
 def font(size, mono=True, extra=None):
+    if KO and not mono and not extra:
+        extra = [os.environ.get("KO_FONT", KO_FONT)]
     names = extra or (["consola.ttf", "DejaVuSansMono.ttf", "LiberationMono-Regular.ttf", "Menlo.ttc"] if mono
              else ["segoeui.ttf", "arial.ttf", "DejaVuSans.ttf", "LiberationSans-Regular.ttf", "Helvetica.ttc"])
     for n in names:
@@ -82,7 +88,7 @@ def compose(before, after, cap_b, cap_a, out):
     H = M + 44 + ph + 14 + 24 * max(len(c) for c in caps) + M
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
-    for i, (p, label, col, cap) in enumerate(zip(panels, ("Before", "After"), (RED, GREEN), caps)):
+    for i, (p, label, col, cap) in enumerate(zip(panels, ("이전", "이후") if KO else ("Before", "After"), (RED, GREEN), caps)):
         x = M + i * (PW + M)
         d.text((x, M), label, font=lf, fill=col)
         img.paste(p, (x, M + 44))
@@ -115,6 +121,8 @@ a = a.resize((PW, a.height * PW // a.width))
 after = Image.new("RGB", (PW, a.height + 8 + txt.height), BG)
 after.paste(a, (0, 0)); after.paste(txt, (0, a.height + 8))
 compose(before, after,
-        "A synthetic image of label text (Arial on white, slightly blurred). Pixels only: nothing to copy, search or parse.",
-        "Real output of python -m win_ocr on that image: word boxes drawn on it, and the recognized text lines, from the OCR already in Windows.",
-        str(ROOT / "assets" / "before-after.png"))
+        T("A synthetic image of label text (Arial on white, slightly blurred). Pixels only: nothing to copy, search or parse.",
+          "라벨 글자를 합성한 이미지예요(흰 바탕에 Arial, 살짝 흐림). 픽셀뿐이라 복사도 검색도 파싱도 못 해요."),
+        T("Real output of python -m win_ocr on that image: word boxes drawn on it, and the recognized text lines, from the OCR already in Windows.",
+          "그 이미지에 python -m win_ocr를 돌린 실제 출력이에요. 단어 상자가 그려지고, Windows에 이미 있는 OCR이 읽은 글줄이 나와요."),
+        str(ROOT / "assets" / ("before-after.ko.png" if KO else "before-after.png")))
